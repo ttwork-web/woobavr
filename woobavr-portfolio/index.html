@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoobaVR - AI-Powered 3D Visualization | Product Case Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1.2rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0066CC;
+        }
+
+        .logo span {
+            font-weight: 400;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #0066CC;
+        }
+
+        /* Main content */
+        main {
+            margin-top: 60px;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Hero section - IMAGE FIRST */
+        .hero {
+            padding: 0;
+            max-width: 100%;
+            position: relative;
+            height: 600px;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('./hero_banner.PNG');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 1;
+            color: white;
+        }
+
+        /* Section styling */
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            margin-top: 0;
+            color: #0066CC;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* Full-width image */
+        .full-width-image {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            margin: 2rem 0;
+        }
+
+        .full-width-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Image with caption */
+        .image-container {
+            margin: 2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 0.8rem;
+            font-style: italic;
+        }
+
+        /* Two column layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: flex-start;
+            margin: 3rem 0;
+        }
+
+        .two-column.reverse {
+            direction: rtl;
+        }
+
+        .two-column.reverse > * {
+            direction: ltr;
+        }
+
+        .two-column.image-heavy > div:first-child {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .two-column.image-heavy .image-container {
+            margin: 0;
+        }
+
+        .two-column.image-heavy .image-container img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Three column layout */
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        /* Immersive 3D Walkthrough specific styling */
+        #walkthrough .three-column .image-container {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        #walkthrough .three-column .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* Client Logos Grid */
+        .client-logos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+            padding-bottom: 80px;
+        }
+
+        .client-logo-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0;
+            aspect-ratio: 1 / 1;
+            position: relative;
+        }
+
+        .client-logo-cell img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        .client-logo-cell p {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            width: 100%;
+        }
+
+        .client-description {
+            display: none;
+        }
+
+        /* Metrics grid - VISUAL FOCUS */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #0066CC 0%, #0052a3 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,102,204,0.2);
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        /* Video container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            margin: 3rem 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Feature cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #0066CC;
+            box-shadow: 0 8px 24px rgba(0,102,204,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #0066CC;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 3rem 0;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+
+        .timeline-label {
+            font-weight: 600;
+            color: #0066CC;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #0066CC;
+        }
+
+        /* Highlight section */
+        .highlight-section {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f9f9ff 100%);
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .highlight-section h3 {
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+
+        /* List styling */
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* CTA button */
+        .cta-button {
+            display: inline-block;
+            background: #0066CC;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #0052a3;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            main {
+                margin-top: 120px;
+            }
+            section {
+                scroll-margin-top: 120px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+                flex-direction: row;
+                gap: 0.5rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                flex-direction: row;
+                gap: 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            nav ul li a {
+                padding: 0.5rem 0.75rem;
+            }
+
+            main {
+                margin-top: 100px;
+            }
+
+            section {
+                scroll-margin-top: 100px;
+                padding: 2rem 1rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+                min-height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .two-column,
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .two-column.reverse {
+                direction: ltr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-value {
+                font-size: 1.8rem;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+            }
+
+            .client-logos {
+                grid-template-columns: 1fr;
+            }
+
+            .image-container img {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                font-size: 0.7rem;
+                gap: 0.25rem;
+            }
+
+            nav ul li a {
+                padding: 0.3rem 0.4rem;
+            }
+
+            main {
+                margin-top: 80px;
+            }
+
+            section {
+                scroll-margin-top: 80px;
+                padding: 1.5rem 0.75rem;
+            }
+
+            .hero {
+                padding: 3rem 0.75rem;
+                min-height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">wooba<span>VR</span></div>
+    <ul>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#design">Design</a></li>
+        <li><a href="#results">Results</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The High Cost of Imagination</h1>
+            <p class="subtitle">AI-Powered 3D Visualization</p>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem">
+        <div class="two-column image-heavy">
+            <div>
+                <h2>The Problem</h2>
+                <p><strong>Interior design firms faced a critical bottleneck:</strong></p>
+                <ul>
+                    <li>3D renders were slow and expensive</li>
+                    <li>Unbilled hours spent on pitches</li>
+                    <li>Homeowners couldn't visualize their future</li>
+                    <li>Multiple store visits to decide on materials</li>
+                </ul>
+            </div>
+            <div class="image-container">
+                <img src="./problem_image.png" alt="Couple struggling to choose materials at tile shop">
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <h2>The Solution: Real-Time AI Visualization</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <img src="./ai_scene_gen.jpg" alt="AI Scene Generation" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+                <h4>AI Scene Generation</h4>
+                <p>Generate 3D spaces from floor plans and descriptions instantly</p>
+            </div>
+            <div class="feature-card">
+                <img src="./dynamic_materials.jpg" alt="Dynamic Materials" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+                <h4>Dynamic Materials</h4>
+                <p>Swap tiles, flooring, colors in real-time without re-rendering</p>
+            </div>
+            <div class="feature-card">
+                <img src="./smart_recommendations.jpg" alt="Smart Recommendations" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+                <h4>Smart Recommendations</h4>
+                <p>ML engine learns and recommends popular finishes</p>
+            </div>
+        </div>
+
+        <h3>User Journey - v1.0</h3>
+        <div class="image-container">
+            <img src="./user_journey_v1.jpeg" alt="WoobaVR Browser App Flow v1.0">
+            <p class="image-caption">The complete user journey from sign-up to exploring the 3D space and exiting the tour</p>
+        </div>
+
+        <h3>Platform Showcase</h3>
+        <div class="three-column">
+            <div class="image-container">
+                <img src="./iphone_01_signin.png" alt="WoobaVR login screen">
+                <p class="image-caption">User Sign In</p>
+            </div>
+            <div class="image-container">
+                <img src="./iphone_02_projects.png" alt="Browse projects">
+                <p class="image-caption">Browse Projects</p>
+            </div>
+            <div class="image-container">
+                <img src="./iphone_03_floorplan.png" alt="Floor plan selection">
+                <p class="image-caption">Select Floor Plan</p>
+            </div>
+        </div>
+
+        <h3>Floor Plan Overview</h3>
+        <div class="image-container">
+            <img src="./floor_plan_overview.jpg" alt="WoobaVR Floor Plan Overview">
+            <p class="image-caption">Interactive floor plan overview with clickable hotspots to explore different rooms and spaces</p>
+        </div>
+
+        <div id="walkthrough">
+        <h3>Immersive 3D Walkthrough</h3>
+        <div class="three-column">
+            <div class="image-container">
+                <img src="./walkthrough_01.jpg" alt="Living room walkthrough">
+                <p class="image-caption">Dining & Living Space</p>
+            </div>
+            <div class="image-container">
+                <img src="./walkthrough_02.jpg" alt="Office walkthrough">
+                <p class="image-caption">Office Space</p>
+            </div>
+            <div class="image-container">
+                <img src="./walkthrough_03.jpg" alt="Bedroom walkthrough">
+                <p class="image-caption">Bedroom & Living Area</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; font-size: 1rem; color: #555;">Users could walk through spaces and customize materials in real-time with intuitive controls</p>
+        </div>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/_6XC2Qv2aik" title="WoobaVR Demo Video"></iframe>
+        </div>
+    </section>
+
+    <!-- Design Section -->
+    <section id="design">
+        <h2>Product Design & Key Decisions</h2>
+
+        <h3>MVP-First Approach: 3 Weeks to Launch</h3>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">6️⃣</div>
+                <h4>Limited Finishes</h4>
+                <p>Started with 6 options per category to prioritize real-time performance over feature completeness</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h4>Optimized Rendering</h4>
+                <p>Balanced visual quality with performance—users got spatial awareness without lag</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h4>Core Features Only</h4>
+                <p>Deprioritized zooming, day-night transitions, and speed controls</p>
+            </div>
+        </div>
+
+        <h3>The Hardware Pivot</h3>
+        <div class="highlight-section">
+            <h3>VR Goggles → Tablets</h3>
+            <p><strong>Discovery:</strong> Users experienced eye fatigue after 15 minutes with VR goggles</p>
+            <p><strong>Response:</strong> Shifted entire development to tablet optimization</p>
+            <p><strong>Result:</strong> Larger buttons, expanded material library, Google Cardboard option</p>
+        </div>
+
+        <h3>Design Evolution</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-label">Week 1-3</div>
+                <div class="timeline-content">
+                    <strong>MVP Launch</strong><br>
+                    Core features: 3D walkthrough, 6 material options, joypad controls
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-label">Month 2-3</div>
+                <div class="timeline-content">
+                    <strong>Hardware Pivot</strong><br>
+                    Shifted from VR goggles to tablets based on user feedback
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-label">Month 4-6</div>
+                <div class="timeline-content">
+                    <strong>Scale & Monetize</strong><br>
+                    Expanded material library, introduced commission-based model
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results">
+        <h2>Results & Impact</h2>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">$1.1M</div>
+                <div class="metric-label">Revenue Influenced<br>(Bon Estates Partnership)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">30</div>
+                <div class="metric-label">Interior Design & Property Development Firms</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">-30%</div>
+                <div class="metric-label">Faster Decision-Making</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">-60%</div>
+                <div class="metric-label">Fewer Physical Store Visits</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">45-60 min</div>
+                <div class="metric-label">Average Session Length</div>
+            </div>
+        </div>
+
+        <h3>Business Model Evolution</h3>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h4>Phase 1: Free Model</h4>
+                <p>Drive adoption with interior designers and developers</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h4>Phase 2: Commission-Based</h4>
+                <p>Small commission per conversion for vendors and developers</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h4>Result: Aligned Incentives</h4>
+                <p>Sustainable model that benefits all stakeholders</p>
+            </div>
+        </div>
+
+        <h3>Key Partnerships</h3>
+        <div class="client-logos">
+            <div class="client-logo-cell">
+                <img src="./client_bon_estates.png" alt="Bon Estates Logo">
+                <p><strong>Bon Estates</strong></p>
+                <p class="client-description">Property development partner</p>
+            </div>
+            <div class="client-logo-cell">
+                <img src="./client_thriven.png" alt="Thriven Logo">
+                <p><strong>Thriven</strong></p>
+                <p class="client-description">Interior design firm partnership</p>
+            </div>
+            <div class="client-logo-cell">
+                <img src="./client_apg.png" alt="Australia Property Group Logo">
+                <p><strong>Australia Property Group</strong></p>
+                <p class="client-description">Property development partnership</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learnings Section -->
+    <section>
+        <h2>Key Learnings: AI Product Management</h2>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h4>Balance Complexity & UX</h4>
+                <p>Sophisticated AI matters less than user experience. Trade-offs become features.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h4>Data Drives Decisions</h4>
+                <p>VR goggles to tablets pivot was driven by user data, not ego.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h4>Multi-Sided Complexity</h4>
+                <p>Managing 4 user groups taught me enterprise AI product thinking.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h4>Speed to Market</h4>
+                <p>3-week launch validated hypothesis faster than perfect product.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h4>AI Personalization</h4>
+                <p>Simple recommendation engine created competitive advantage.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h4>Founder Perspective</h4>
+                <p>End-to-end ownership: strategy, UX, branding, execution.</p>
+            </div>
+        </div>
+
+        <section id="vocalbeats">
+            <h2>Why This Matters for VocalBeats</h2>
+            
+            <div class="two-column image-heavy">
+                <div>
+                    <h3>From Zero to Revenue: Building AI Products That Users Want</h3>
+                    <p>WoobaVR wasn't built in a vacuum. I spent time with interior designers at tile shops, sat through sales pitches, and watched homeowners struggle to visualize their future homes. This direct customer exposure shaped every product decision.</p>
+                    
+                    <p><strong>What I learned:</strong></p>
+                    <ul>
+                        <li><strong>Technical expertise matters, but UX decides adoption.</strong> The Unreal Engine rendered beautiful spaces, but users didn't care about rendering quality—they cared about ease of use and speed. We optimized for usability over visual fidelity.</li>
+                        <li><strong>Demonstrations convert.</strong> Showing a 3D walkthrough to a homeowner or developer was more powerful than any pitch deck. I learned to translate technical capabilities into tangible customer outcomes.</li>
+                        <li><strong>Revenue validation comes from real users.</strong> The $1.1M influenced at Bon Estates proved the product solved a genuine problem. That's not a vanity metric—it's proof of product-market fit.</li>
+                        <li><strong>Bridging silos is essential.</strong> I worked across engineering (Unreal optimization), design (intuitive UI), vendor partnerships (material libraries), and customer success (onboarding). AI products require this cross-functional thinking.</li>
+                    </ul>
+                    
+                    <p>For VocalBeats, this means I understand how to take complex AI (voice models, natural language processing) and make it feel simple and valuable to users. I know how to talk to customers, demonstrate value, and iterate based on real feedback—not assumptions.</p>
+                </div>
+                <div class="image-container">
+                    <img src="./why_vocalbeats_masthead.jpg" alt="WoobaVR mobile app in use">
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <a href="https://wa.me/6581839888" class="cta-button" target="_blank">Let's Talk</a>
+            </div>
+        </section>
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>WoobaVR Case Study</strong> | AI-Powered 3D Visualization Platform</p>
+    <p>Built by [Your Name] | Co-Founder & Product Manager</p>
+    <p style="margin-top: 1.5rem; font-size: 0.9rem;">© 2025. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
